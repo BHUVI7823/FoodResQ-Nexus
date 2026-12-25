@@ -1,8 +1,8 @@
-# FoodResQ Nexus
+# ShareBite
 
-**Reducing Food Waste. Feeding Communities.**
+### Share Food. Spread Hope.
 
-FoodResQ Nexus is a full-stack, multi-role food redistribution platform built with **FastAPI**, **MySQL**, and **Flutter** (Web & Android). It connects surplus food donors with verified recipient organizations, volunteers, and platform administrators through structured verification, priority matching, delivery tracking, and strong security controls.
+ShareBite is an intelligent food waste prevention and redistribution platform built with **FastAPI**, **MySQL**, and **Flutter** (Web & Android). It connects restaurants, supermarkets, grocery stores, and other food donors with verified NGOs, homeless shelters, recipients, and volunteers through structured verification, ML demand forecasting, priority matching, delivery tracking, and strong security controls.
 
 ---
 
@@ -33,7 +33,7 @@ Large quantities of safe surplus food are discarded daily while shelters, orphan
 - Interactive owner-only Admin provisioning script (`backend/create_admin.py` / `backend/scripts/provision_admin.py`).
 
 ### Role-Based Dashboards (Flutter Web & Android)
-- **Public Website (Flutter Web):** Light Emerald public-service landing page with navigation, hero (`"Reducing Food Waste. Feeding Communities."`), About, How It Works, Services, Contact, and Footer.
+- **Public Website (Flutter Web):** Light Emerald public-service landing page with navigation, hero (`"Share Food. Spread Hope."` / `"Reducing Food Waste. Feeding Communities."`), About, How It Works, Services, Contact, and Footer.
 - **Donor:** Donate Food, My Donations, Donation History, Track Distribution, Organization verification, Profile & Roles.
 - **Recipient:** Request Food, Available Food, My Requests, Allocation Status, Organization verification, Profile & Roles.
 - **Volunteer:** Available Pickups, Active Deliveries, Completed history, Profile & Roles.

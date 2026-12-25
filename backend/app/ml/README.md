@@ -1,4 +1,4 @@
-# FoodResQ Nexus — ML Pipeline Foundation
+# ShareBite — ML Pipeline Foundation
 
 > **Important Note on Synthetic vs. Real-World Data**
 > Because live historical sales, inventory, and donation transactions are not yet populated in the MySQL database, the models in this phase are trained and evaluated on a **reproducible synthetic dataset** (`data/synthetic_food_history.csv`, `seed=42`). Synthetic evaluation metrics measure pipeline correctness and pattern learning under simulated assumptions—they **do not** represent real-world production accuracy until retrained on verified historical donor records.

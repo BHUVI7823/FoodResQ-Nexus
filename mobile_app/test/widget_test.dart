@@ -189,7 +189,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('FoodResQ Nexus'), findsOneWidget);
+    expect(find.text('ShareBite'), findsOneWidget);
   });
 
   testWidgets('OrgProfileScreen renders all required fields', (WidgetTester tester) async {
@@ -295,7 +295,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Reducing Food Waste.\nFeeding Communities.'), findsOneWidget);
-    expect(find.text('About FoodResQ Nexus'), findsOneWidget);
+    expect(find.text('About ShareBite'), findsOneWidget);
     expect(find.text('How It Works'), findsWidgets);
   });
 

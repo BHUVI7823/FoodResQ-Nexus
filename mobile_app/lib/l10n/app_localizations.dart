@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'FoodResQ Nexus'**
+  /// **'ShareBite'**
   String get appTitle;
 
   /// No description provided for @chooseLanguage.

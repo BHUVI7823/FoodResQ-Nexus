@@ -59,7 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
       }
       return error.message;
     }
-    return 'Cannot reach the FoodResQ Nexus server. Please confirm the backend is running and check your network connection.';
+    return 'Cannot reach the ShareBite server. Please confirm the backend is running and check your network connection.';
   }
 
   Future<void> _handleLogin() async {
@@ -156,7 +156,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const Center(child: BrandLogoMark(size: 52)),
                       const SizedBox(height: 14),
                       Text(
-                        'Sign in to FoodResQ Nexus',
+                        'Sign in to ShareBite',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 22,

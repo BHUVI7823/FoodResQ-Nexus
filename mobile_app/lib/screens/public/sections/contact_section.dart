@@ -38,7 +38,7 @@ class _ContactSectionState extends State<ContactSection> {
           child: Column(
             children: [
               Text(
-                'Partner With FoodResQ Nexus',
+                'Partner With ShareBite',
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w800,
@@ -94,7 +94,7 @@ class _ContactSectionState extends State<ContactSection> {
               ),
               const SizedBox(height: 32),
               Text(
-                '© 2026 FoodResQ Nexus — Intelligent Food Waste Prediction & Smart Redistribution',
+                '© 2026 ShareBite — Share Food. Spread Hope.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
               ),

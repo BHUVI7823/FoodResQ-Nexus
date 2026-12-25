@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'FoodResQ Nexus';
+  String get appTitle => 'ShareBite';
 
   @override
   String get chooseLanguage => 'Choose Your Language';

@@ -5,6 +5,7 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.dependencies import require_role
 from app.db.database import get_db
 from app.models.organization import Organization, OrganizationDocument
@@ -22,7 +23,11 @@ router = APIRouter(prefix="/organizations", tags=["Organizations"])
 
 ALLOWED_EXTENSIONS = {".pdf", ".jpg", ".jpeg", ".png"}
 MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024  # 5 MB
-UPLOAD_ROOT = Path("uploads/org_documents")
+UPLOAD_ROOT = Path(settings.UPLOAD_DIR)
+
+
+def get_upload_root() -> Path:
+    return Path(settings.UPLOAD_DIR)
 
 
 def _has_valid_signature(ext: str, content: bytes) -> bool:

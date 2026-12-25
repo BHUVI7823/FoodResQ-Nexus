@@ -1,5 +1,5 @@
 """
-Interactive owner-authorized Admin provisioning entrypoint for FoodResQ Nexus.
+Interactive owner-authorized Admin provisioning entrypoint for ShareBite.
 
 Run from backend/:
     .\\venv\\Scripts\\python.exe .\\create_admin.py

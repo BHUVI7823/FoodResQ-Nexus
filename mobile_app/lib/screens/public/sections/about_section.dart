@@ -23,7 +23,7 @@ class AboutSection extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                'About FoodResQ Nexus',
+                'About ShareBite',
                 style: TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.w800,

@@ -9,7 +9,7 @@ enum AppThemePreset {
   custom,
 }
 
-/// Official FoodResQ Nexus public-service palette (Aadhaar-inspired simplicity).
+/// Official ShareBite public-service palette (Share Food. Spread Hope.).
 class FoodResQColors {
   static const Color primaryEmerald = Color(0xFF07865C);
   static const Color deepGreen = Color(0xFF075B43);

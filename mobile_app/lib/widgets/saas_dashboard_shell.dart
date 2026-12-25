@@ -91,7 +91,7 @@ class _SaasDashboardShellState extends State<SaasDashboardShell> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text(
-                            'FoodResQ Nexus',
+                            'ShareBite',
                             style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
                             overflow: TextOverflow.ellipsis,
                           ),

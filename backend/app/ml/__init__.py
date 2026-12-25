@@ -1,1 +1,1 @@
-"""FoodResQ Nexus ML pipeline modules (Demand Forecasting & Surplus Prediction)."""
+"""ShareBite ML pipeline modules (Demand Forecasting & Surplus Prediction)."""

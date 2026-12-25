@@ -55,7 +55,7 @@ class FoodResQApp extends StatelessWidget {
                 : const LanguageSelectionScreen()));
 
     return MaterialApp(
-      title: 'FoodResQ Nexus',
+      title: 'ShareBite',
       debugShowCheckedModeBanner: false,
       locale: settings.locale,
       supportedLocales: const [

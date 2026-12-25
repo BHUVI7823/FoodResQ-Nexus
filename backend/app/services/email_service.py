@@ -32,7 +32,7 @@ def _open_smtp_connection() -> Iterator[smtplib.SMTP]:
 
 def send_otp_email(to_email: str, otp: str) -> None:
     """
-    Send a branded FoodResQ Nexus 6-digit OTP verification email via SMTP.
+    Send a branded ShareBite 6-digit OTP verification email via SMTP.
     Never logs passwords or OTP codes.
     """
     if not settings.SMTP_HOST or not settings.SMTP_USERNAME or not settings.SMTP_PASSWORD:
@@ -43,33 +43,34 @@ def send_otp_email(to_email: str, otp: str) -> None:
 
     sender = settings.SMTP_FROM_EMAIL or settings.SMTP_USERNAME
     msg = EmailMessage()
-    msg["Subject"] = "FoodResQ Nexus – Email Verification Code"
-    msg["From"] = f"FoodResQ Nexus <{sender}>"
+    msg["Subject"] = "ShareBite – Email Verification Code"
+    msg["From"] = f"ShareBite <{sender}>"
     msg["To"] = to_email
 
     plain_body = (
-        f"Welcome to FoodResQ Nexus!\n\n"
+        f"Welcome to ShareBite — Share Food. Spread Hope.\n\n"
         f"Your 6-digit email verification code is: {otp}\n\n"
-        f"Enter this code in the FoodResQ Nexus app to verify your account.\n"
+        f"Enter this code in the ShareBite app to verify your account.\n"
         f"This code will expire in {settings.OTP_EXPIRE_MINUTES} minutes.\n\n"
         f"Security Warning: Never share this code with anyone. "
-        f"FoodResQ Nexus will never ask you for your verification code."
+        f"ShareBite will never ask you for your verification code."
     )
     html_body = f"""
     <html>
-      <body style="font-family: Arial, sans-serif; color: #1b5e20; padding: 20px;">
-        <h2 style="color: #2e7d32;">FoodResQ Nexus</h2>
-        <p>Thank you for registering with <strong>FoodResQ Nexus</strong>.</p>
+      <body style="font-family: Arial, sans-serif; color: #202A26; padding: 20px;">
+        <h2 style="color: #07865C; margin-bottom: 4px;">ShareBite</h2>
+        <p style="color: #68756E; margin-top: 0; font-size: 13px;">Share Food. Spread Hope.</p>
+        <p>Thank you for registering with <strong>ShareBite</strong>.</p>
         <p>Use the following 6-digit verification code to activate your account:</p>
         <div style="font-size: 28px; font-weight: bold; letter-spacing: 6px;
-                    background: #e8f5e9; padding: 14px 20px; display: inline-block;
-                    border-radius: 8px; color: #1b5e20; margin: 12px 0;">
+                    background: #E5F5ED; padding: 14px 20px; display: inline-block;
+                    border-radius: 8px; color: #075B43; margin: 12px 0;">
           {otp}
         </div>
         <p>This code expires in <strong>{settings.OTP_EXPIRE_MINUTES} minutes</strong>.</p>
-        <p style="color: #b71c1c; font-size: 13px;">
+        <p style="color: #D94848; font-size: 13px;">
           <strong>Security Warning:</strong> Never share this code with anyone.
-          FoodResQ Nexus staff will never ask for your verification code.
+          ShareBite staff will never ask for your verification code.
         </p>
       </body>
     </html>

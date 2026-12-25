@@ -1,4 +1,6 @@
-# foodresq_nexus
+# ShareBite — Flutter Web & Android App
+
+**Share Food. Spread Hope.**
 
 A new Flutter project.
 

@@ -38,7 +38,7 @@ class HeroSection extends StatelessWidget {
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
-                  'Verified Food Redistribution Platform',
+                  'Share Food. Spread Hope.',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -63,7 +63,7 @@ class HeroSection extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          'FoodResQ Nexus connects food donors with verified organizations, volunteers and communities in need through intelligent food redistribution.',
+          'ShareBite connects food donors with verified NGOs, homeless shelters, volunteers and communities in need through intelligent food redistribution.',
           textAlign: isWide ? TextAlign.left : TextAlign.center,
           style: TextStyle(
             fontSize: isWide ? 16.5 : 15,

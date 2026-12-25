@@ -1,6 +1,6 @@
 """
 Interactive, owner-authorized server-side script to grant the 'admin' role
-to an existing verified, active FoodResQ Nexus account with mandatory TOTP MFA.
+to an existing verified, active ShareBite account with mandatory TOTP MFA.
 
 Usage (from backend/):
     .\\venv\\Scripts\\python.exe -m scripts.provision_admin
@@ -104,7 +104,7 @@ def run_provisioning(
         if not user.is_totp_enabled or not user.totp_secret:
             secret = pyotp.random_base32()
             uri = pyotp.TOTP(secret).provisioning_uri(
-                name=user.email, issuer_name="FoodResQ Nexus"
+                name=user.email, issuer_name="ShareBite"
             )
             print_fn("\n--- TOTP MFA Enrollment ---")
             print_fn("Scan or enter this URI in Google/Microsoft Authenticator (do not share or log):")
