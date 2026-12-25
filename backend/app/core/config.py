@@ -48,6 +48,11 @@ class Settings(BaseSettings):
     MAX_LOGIN_ATTEMPTS: int = 5
     LOGIN_LOCKOUT_MINUTES: int = 15
 
+    # Email Delivery Configuration (smtp | brevo)
+    EMAIL_PROVIDER: str = "smtp"
+    EMAIL_API_KEY: str = ""
+    EMAIL_FROM: str = ""
+
     # SMTP Email Configuration
     SMTP_HOST: str = "smtp.gmail.com"
     SMTP_PORT: int = 587
@@ -82,6 +87,11 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_production_settings(self) -> "Settings":
+        provider = (self.EMAIL_PROVIDER or "smtp").strip().lower()
+        if provider not in {"smtp", "brevo"}:
+            raise ValueError("EMAIL_PROVIDER must be 'smtp' or 'brevo'")
+        self.EMAIL_PROVIDER = provider
+
         if self.is_tidb_configured:
             if not (self.TIDB_USER and self.TIDB_USER.strip()):
                 raise ValueError("TIDB_USER is required when TIDB_HOST is set")
