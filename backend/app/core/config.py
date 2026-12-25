@@ -1,5 +1,8 @@
+from typing import Any
+
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import URL
 
 _WEAK_SECRET_KEYS = {
     "",
@@ -13,12 +16,23 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     DEBUG: bool = True
 
+    # Local / generic MySQL configuration
     DATABASE_URL: str | None = None
     DB_HOST: str = "localhost"
     DB_PORT: int = 3306
     DB_USER: str = "root"
     DB_PASSWORD: str = ""
     DB_NAME: str = "foodresq_nexus"
+
+    # TiDB Cloud Starter (MySQL-compatible) configuration
+    TIDB_HOST: str | None = None
+    TIDB_PORT: int = 4000
+    TIDB_USER: str | None = None
+    TIDB_PASSWORD: str | None = None
+    TIDB_DATABASE: str | None = None
+    DB_SSL_CA: str = "/etc/ssl/certs/ca-certificates.crt"
+    DB_SSL_VERIFY_CERT: bool = True
+    DB_SSL_VERIFY_IDENTITY: bool = True
 
     SECRET_KEY: str = "change-this-secret-key"
     ALGORITHM: str = "HS256"
@@ -49,6 +63,10 @@ class Settings(BaseSettings):
         return self.APP_ENV.strip().lower() == "production"
 
     @property
+    def is_tidb_configured(self) -> bool:
+        return bool(self.TIDB_HOST and self.TIDB_HOST.strip())
+
+    @property
     def cors_origins_list(self) -> list[str]:
         origins = [o.strip().rstrip("/") for o in self.CORS_ORIGINS.split(",") if o.strip()]
         if origins:
@@ -64,6 +82,20 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_production_settings(self) -> "Settings":
+        if self.is_tidb_configured:
+            if not (self.TIDB_USER and self.TIDB_USER.strip()):
+                raise ValueError("TIDB_USER is required when TIDB_HOST is set")
+            if not (self.TIDB_PASSWORD and self.TIDB_PASSWORD.strip()):
+                raise ValueError("TIDB_PASSWORD is required when TIDB_HOST is set")
+            if not (self.TIDB_DATABASE and self.TIDB_DATABASE.strip()):
+                raise ValueError("TIDB_DATABASE is required when TIDB_HOST is set")
+            if self.TIDB_PORT <= 0 or self.TIDB_PORT > 65535:
+                raise ValueError("TIDB_PORT must be a valid TCP port (1-65535)")
+            if self.DB_SSL_VERIFY_IDENTITY and not self.DB_SSL_VERIFY_CERT:
+                raise ValueError(
+                    "DB_SSL_VERIFY_CERT must be True when DB_SSL_VERIFY_IDENTITY is True"
+                )
+
         if self.is_production:
             self.DEBUG = False
             key = (self.SECRET_KEY or "").strip()
@@ -76,10 +108,28 @@ class Settings(BaseSettings):
                 raise ValueError(
                     "CORS_ORIGINS must list explicit non-wildcard origins in production"
                 )
+            has_db_url = bool(self.DATABASE_URL and self.DATABASE_URL.strip())
+            has_non_default_local = (
+                self.DB_HOST.strip() not in ("", "localhost", "127.0.0.1")
+                and bool(self.DB_PASSWORD)
+            )
+            if not (self.is_tidb_configured or has_db_url or has_non_default_local):
+                raise ValueError(
+                    "Production requires TIDB_HOST/TIDB_* credentials or DATABASE_URL"
+                )
         return self
 
     @property
-    def database_url(self) -> str:
+    def database_url_obj(self) -> URL | str:
+        if self.is_tidb_configured:
+            return URL.create(
+                drivername="mysql+pymysql",
+                username=self.TIDB_USER,
+                password=self.TIDB_PASSWORD,
+                host=self.TIDB_HOST.strip(),
+                port=self.TIDB_PORT,
+                database=self.TIDB_DATABASE,
+            )
         if self.DATABASE_URL and self.DATABASE_URL.strip():
             url = self.DATABASE_URL.strip()
             if url.startswith("mysql://"):
@@ -87,10 +137,31 @@ class Settings(BaseSettings):
             if url.startswith("mysql2://"):
                 return "mysql+pymysql://" + url[len("mysql2://") :]
             return url
-        return (
-            f"mysql+pymysql://{self.DB_USER}:{self.DB_PASSWORD}"
-            f"@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+        return URL.create(
+            drivername="mysql+pymysql",
+            username=self.DB_USER,
+            password=self.DB_PASSWORD,
+            host=self.DB_HOST,
+            port=self.DB_PORT,
+            database=self.DB_NAME,
         )
+
+    @property
+    def database_url(self) -> str:
+        url_obj = self.database_url_obj
+        if isinstance(url_obj, URL):
+            return url_obj.render_as_string(hide_password=False)
+        return url_obj
+
+    @property
+    def database_connect_args(self) -> dict[str, Any]:
+        if self.is_tidb_configured:
+            return {
+                "ssl_ca": self.DB_SSL_CA,
+                "ssl_verify_cert": self.DB_SSL_VERIFY_CERT,
+                "ssl_verify_identity": self.DB_SSL_VERIFY_IDENTITY,
+            }
+        return {}
 
 
 settings = Settings()
