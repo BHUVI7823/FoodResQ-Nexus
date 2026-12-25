@@ -1,0 +1,80 @@
+# =========================
+# Environment & Secrets
+# =========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+secrets/
+credentials.json
+
+# =========================
+# Database Backups & Local DBs
+# =========================
+backend/backups/
+backups/
+*.sql
+*.sql.gz
+*.bak
+*.dump
+db_backup*
+*.db
+*.sqlite
+*.sqlite3
+
+# =========================
+# Python / FastAPI
+# =========================
+backend/venv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+backend/uploads/
+uploads/
+
+# =========================
+# Flutter / Dart / Android / Web
+# =========================
+mobile_app/build/
+build/
+mobile_app/.dart_tool/
+.dart_tool/
+mobile_app/.flutter-plugins-dependencies
+.flutter-plugins-dependencies
+mobile_app/coverage/
+coverage/
+*.apk
+*.aab
+*.ipa
+*.symbols
+*.map.json
+mobile_app/android/app/debug/
+mobile_app/android/app/profile/
+mobile_app/android/app/release/
+mobile_app/android/key.properties
+mobile_app/android/local.properties
+
+# =========================
+# IDE, Logs & OS Files
+# =========================
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.log
+*.tmp
+*.temp
+*.swp
+.DS_Store
+Thumbs.db
